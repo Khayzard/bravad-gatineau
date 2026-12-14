@@ -1,0 +1,15 @@
+# Données entreprise — ne jamais committer
+*.xlsx
+*.xls
+grilles/
+**/lot-*.csv
+**/liste-*.csv
+**/Vente_*.pdf
+!etiquettes/fixtures/**
+
+# OS / éditeur
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

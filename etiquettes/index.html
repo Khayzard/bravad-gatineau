@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Étiquettes Avery 5160 — Bravad Gatineau</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="bandeau">
+    <div class="bandeau-inner">
+      <div>
+        <h1>Bravad Gatineau</h1>
+        <p class="sous">Étiquettes Avery 5160 — appareils usagés / recyclés</p>
+      </div>
+      <a href="../">← Mémo imprimés</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="confidentialite">
+      <strong>Confidentialité :</strong> Excel, grille PDF et IMEI restent dans votre navigateur.
+      Aucun envoi réseau de vos fichiers (les bibliothèques sont chargées depuis des CDN une fois ;
+      le traitement des données est 100&nbsp;% local).
+    </div>
+
+    <section class="panneau">
+      <h2>1. Importer les fichiers</h2>
+      <p class="aide">
+        Export Complus des appareils usagés (Excel) + grille de prix de vente du mois (PDF).
+      </p>
+      <div class="grille-import">
+        <div class="champ-fichier">
+          <label for="fichier-excel">Liste Complus (Excel .xlsx)</label>
+          <input id="fichier-excel" type="file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          <div id="statut-excel" class="statut-fichier">Aucun fichier</div>
+        </div>
+        <div class="champ-fichier">
+          <label for="fichier-grille">Grille de prix (PDF)</label>
+          <input id="fichier-grille" type="file" accept=".pdf,application/pdf">
+          <div id="statut-grille" class="statut-fichier">Aucun fichier</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panneau">
+      <h2>2. Étiquette de départ</h2>
+      <p class="aide">
+        Sur une feuille Avery 5160 déjà entamée : les places 1 à N−1 restent vides sur la
+        <em>première</em> feuille seulement. Numérotation : 1-2-3 = rangée du haut (gauche → droite),
+        puis 4-5-6, jusqu’à 30.
+      </p>
+      <div class="debut-bloc">
+        <div>
+          <div class="reglages" style="grid-template-columns: 1fr;">
+            <label>
+              Étiquette de départ (1–30)
+              <input id="debut" type="number" min="1" max="30" step="1" value="1">
+            </label>
+          </div>
+          <p class="schema-legende">Ou cliquez une case du schéma :</p>
+          <div id="schema-feuille" class="schema-feuille" role="group" aria-label="Schéma feuille Avery 5160"></div>
+        </div>
+        <div>
+          <label class="check" style="display:flex;gap:8px;align-items:center;font-weight:600;">
+            <input id="contour" type="checkbox">
+            Dessiner le contour des étiquettes (essai d’alignement)
+          </label>
+          <div class="alerte-impression" style="margin-top:12px;">
+            <strong>Impression :</strong> toujours « Taille réelle / 100&nbsp;% ».
+            Jamais « Ajuster », « Réduire » ni « Ajuster à la page ».
+            Les valeurs ci-dessous corrigent déjà le rétrécissement de l’imprimante du magasin.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panneau">
+      <h2>3. Correction d’impression (mémorisée)</h2>
+      <p class="aide">
+        Défauts mesurés en magasin : échelle X 1,0345 · Y 1,045 · décalage X −0,48&nbsp;cm · Y −0,71&nbsp;cm
+        (appliqués depuis le coin haut-gauche : x′ = x·échelleX + décalageX).
+      </p>
+      <div class="reglages">
+        <label>Échelle X
+          <input id="scale-x" type="number" step="0.0001" min="0.5" max="1.5">
+        </label>
+        <label>Échelle Y
+          <input id="scale-y" type="number" step="0.0001" min="0.5" max="1.5">
+        </label>
+        <label>Décalage X (cm)
+          <input id="offset-x" type="number" step="0.01">
+        </label>
+        <label>Décalage Y (cm)
+          <input id="offset-y" type="number" step="0.01">
+        </label>
+        <button type="button" class="btn btn-discret" id="btn-reset-print">Réinitialiser</button>
+      </div>
+    </section>
+
+    <section class="panneau">
+      <h2>4. Aperçu éditable</h2>
+      <p class="aide">
+        Les lignes en rouge n’ont pas de prix trouvable : saisissez un montant ou choisissez « Sans prix ».
+        Décochez un IMEI pour l’exclure (doublon). Appareils brisés / défectueux : étiquette sans prix (jamais 0,00&nbsp;$).
+      </p>
+      <div id="resume" class="resume"></div>
+      <div class="table-wrap">
+        <table class="apercu">
+          <thead>
+            <tr>
+              <th>Incl.</th>
+              <th>Description</th>
+              <th>IMEI</th>
+              <th>Grade</th>
+              <th>État</th>
+              <th>Prix</th>
+              <th>Ajustement</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-apercu"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primaire" id="btn-generer" disabled>Télécharger le PDF d’étiquettes</button>
+        <button type="button" class="btn btn-secondaire" id="btn-calibration">Page de calibration</button>
+      </div>
+      <div id="message" class="alerte-impression" hidden style="margin-top:12px;"></div>
+    </section>
+
+    <p class="pied">
+      Succursale Maloney · Feuilles Letter Avery 5160 (3×10) ·
+      <a href="https://github.com/Khayzard/bravad-gatineau">Dépôt GitHub</a>
+    </p>
+  </main>
+
+  <!-- Bibliothèques (CDN) — le traitement des fichiers reste local -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+  <script src="lib/JsBarcode.all.min.js"></script>
+
+  <script src="js/normalize.js"></script>
+  <script src="js/excel.js"></script>
+  <script src="js/grille.js"></script>
+  <script src="js/labels-pdf.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>
