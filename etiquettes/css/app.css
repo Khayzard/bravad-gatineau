@@ -1,0 +1,311 @@
+:root {
+  --rouge: #e42d03;
+  --rouge-survol: #be2603;
+  --aubergine: #241b33;
+  --blanc: #ffffff;
+  --gris: #89868e;
+  --gris-clair: #f3f3f4;
+  --bordure: #c8c6cc;
+  --texte: #241b33;
+  --texte-doux: #89868e;
+  --fond: #f3f3f4;
+  --carte: #ffffff;
+  --ok: #0a7a4b;
+  --ok-fond: #e6f6ee;
+  --alerte: #9a6b00;
+  --alerte-fond: #fff8d1;
+  --erreur: #b00020;
+  --erreur-fond: #fde8ec;
+  --sans: #555;
+  --sans-fond: #ececef;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: Montserrat, "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.bandeau {
+  background: var(--aubergine);
+  color: var(--blanc);
+  border-bottom: 4px solid var(--rouge);
+}
+.bandeau-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.bandeau h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.bandeau .sous {
+  margin: 0;
+  color: #d4d0db;
+  font-size: 0.92rem;
+}
+.bandeau a {
+  color: #fff;
+  margin-left: auto;
+  font-size: 0.9rem;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.panneau {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  padding: 16px 18px 18px;
+}
+.panneau h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  color: var(--aubergine);
+}
+.panneau p.aide {
+  margin: 0 0 12px;
+  color: var(--texte-doux);
+  font-size: 0.92rem;
+}
+
+.grille-import {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 720px) {
+  .grille-import { grid-template-columns: 1fr; }
+}
+
+.champ-fichier label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.champ-fichier input[type="file"] {
+  width: 100%;
+  font-size: 0.9rem;
+}
+.statut-fichier {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: var(--texte-doux);
+}
+.statut-fichier.ok { color: var(--ok); }
+.statut-fichier.err { color: var(--erreur); }
+
+.confidentialite {
+  background: var(--ok-fond);
+  border-left: 4px solid var(--ok);
+  padding: 10px 12px;
+  font-size: 0.9rem;
+}
+
+.reglages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.reglages label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.reglages input[type="number"] {
+  padding: 8px 10px;
+  border: 1px solid var(--bordure);
+  font-size: 1rem;
+  max-width: 140px;
+}
+.reglages .check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  padding-bottom: 8px;
+}
+
+.debut-bloc {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .debut-bloc { grid-template-columns: 1fr; }
+}
+
+.schema-feuille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  max-width: 220px;
+  user-select: none;
+}
+.schema-feuille button {
+  appearance: none;
+  border: 1px solid var(--bordure);
+  background: var(--gris-clair);
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 6px 0;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.schema-feuille button:hover {
+  border-color: var(--aubergine);
+}
+.schema-feuille button.actif {
+  background: var(--aubergine);
+  color: var(--blanc);
+  border-color: var(--aubergine);
+}
+.schema-feuille button.avant {
+  background: #dddce0;
+  color: var(--gris);
+  text-decoration: line-through;
+}
+.schema-legende {
+  font-size: 0.82rem;
+  color: var(--texte-doux);
+  margin-top: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+button.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 2px;
+}
+button.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primaire {
+  background: var(--rouge);
+  color: var(--blanc);
+}
+.btn-primaire:hover:not(:disabled) { background: var(--rouge-survol); }
+.btn-secondaire {
+  background: var(--aubergine);
+  color: var(--blanc);
+}
+.btn-discret {
+  background: var(--gris-clair);
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+}
+
+.alerte-impression {
+  background: var(--alerte-fond);
+  border-left: 4px solid var(--alerte);
+  padding: 10px 12px;
+  font-size: 0.92rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--bordure);
+}
+table.apercu {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+table.apercu th,
+table.apercu td {
+  border-bottom: 1px solid var(--bordure);
+  padding: 8px 8px;
+  text-align: left;
+  vertical-align: middle;
+}
+table.apercu th {
+  background: var(--gris-clair);
+  font-weight: 700;
+  white-space: nowrap;
+}
+table.apercu tr.manquant { background: var(--erreur-fond); }
+table.apercu tr.sans-prix { background: var(--sans-fond); }
+table.apercu tr.retire { opacity: 0.45; }
+table.apercu input[type="text"],
+table.apercu input[type="number"],
+table.apercu select {
+  width: 100%;
+  max-width: 140px;
+  padding: 6px 8px;
+  border: 1px solid var(--bordure);
+  font: inherit;
+}
+table.apercu .desc {
+  max-width: 320px;
+  word-break: break-word;
+}
+table.apercu .imei { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+.badge-ok { background: var(--ok-fond); color: var(--ok); }
+.badge-sans { background: var(--sans-fond); color: var(--sans); }
+.badge-manque { background: var(--erreur-fond); color: var(--erreur); }
+
+.resume {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+.pied {
+  font-size: 0.82rem;
+  color: var(--texte-doux);
+  padding: 8px 0 24px;
+}
+.pied a { color: var(--aubergine); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

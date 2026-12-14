@@ -1,9 +1,17 @@
-# Formulaire Mémo imprimés (Complus)
+# Bravad Gatineau — outils succursale
 
-Page d’aide pour les représentants de la succursale Bravad Gatineau (Maloney). Elle prépare le texte à coller dans le champ « Mémo imprimés » de Complus.
+Outils web pour la succursale Bravad Gatineau (Maloney), servis par GitHub Pages.
 
-Page publique : https://khayzard.github.io/bravad-gatineau/
+| Page | URL |
+|------|-----|
+| Formulaire Mémo imprimés (Complus) | https://khayzard.github.io/bravad-gatineau/ |
+| Étiquettes Avery 5160 (usagés) | https://khayzard.github.io/bravad-gatineau/etiquettes/ |
+
+Le déploiement Pages est déjà configuré (workflow `.github/workflows/pages.yml` sur `main`).
 
 ## Mise à jour
 
-Remplacer `index.html` à la racine par la nouvelle version du formulaire, puis pousser sur la branche `main`. GitHub Pages se met à jour tout seul.
+- Mémo : remplacer `index.html` à la racine.
+- Étiquettes : fichiers sous `etiquettes/` (voir `etiquettes/README.md`).
+
+Ne committez jamais d’exports Excel, grilles PDF réelles ni IMEI dans ce dépôt.
